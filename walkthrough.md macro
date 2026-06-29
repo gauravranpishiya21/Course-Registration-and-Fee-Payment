@@ -1,0 +1,78 @@
+# Walkthrough: Counselling-First Workflow, Mentor System & Academic History
+
+## What Was Built
+
+### 1. Counselling-First Workflow
+- **Mandatory Gate**: Students must complete counselling before course enrollment
+- **Interactive Goals Form**: Career goals, interests, strengths, weaknesses, course preferences, short/long-term goals
+- **Session Chat**: Real-time messaging within each counselling session
+- **Clearance System**: Counsellor clears student → unlocks enrollment
+- **Visual Status**: Green/yellow banners showing cleared/pending status
+
+### 2. Mentor Assignment System (5:1 Ratio)
+- **Auto-Assignment**: Mentor auto-assigned when student enrolls (max 5 students per mentor)
+- **Mentor Profile Card**: Gradient hero card with contact info and specialization
+- **Chat with Mentor**: Full messaging interface for ongoing academic guidance
+- **Fellow Mentees**: See other students assigned to same mentor for peer collaboration
+- **5 Sample Mentors**: Pre-seeded with diverse departments
+
+### 3. Academic History Tracking
+- **Semester-wise SGPA Entry**: Form to add semester records (SGPA, credits, backlogs)
+- **CGPA Calculator**: Auto-computed weighted average across semesters
+- **GPA Trend Chart**: Chart.js line chart showing SGPA progression
+- **Summary Cards**: CGPA, total semesters, highest SGPA, active backlogs
+- **Records Table**: Full table with edit/delete per semester
+
+---
+
+## Files Changed
+
+| File | Action | Description |
+|------|--------|-------------|
+| [migrate_counselling_mentor.sql](file:///c:/course_registration/migrate_counselling_mentor.sql) | NEW | 6 new tables + students column |
+| [counsellingController.js](file:///c:/course_registration/controllers/counsellingController.js) | MODIFIED | Added messaging, goals, clearance |
+| [mentorController.js](file:///c:/course_registration/controllers/mentorController.js) | NEW | Mentor CRUD, messaging, auto-assign |
+| [enrollmentController.js](file:///c:/course_registration/controllers/enrollmentController.js) | MODIFIED | Counselling gate + mentor auto-assign |
+| [studentController.js](file:///c:/course_registration/controllers/studentController.js) | MODIFIED | Academic history CRUD with CGPA |
+| [counsellingRoutes.js](file:///c:/course_registration/routes/counsellingRoutes.js) | MODIFIED | New routes for messaging, goals, clearance |
+| [mentorRoutes.js](file:///c:/course_registration/routes/mentorRoutes.js) | NEW | Mentor API routes |
+| [studentRoutes.js](file:///c:/course_registration/routes/studentRoutes.js) | MODIFIED | Academic history routes |
+| [server.js](file:///c:/course_registration/server.js) | MODIFIED | Added mentor routes |
+| [index.html](file:///c:/course_registration/public/index.html) | MODIFIED | Complete frontend overhaul |
+
+---
+
+## Setup Steps
+
+### 1. Run the Migration SQL
+```sql
+mysql -u root -p < c:\course_registration\migrate_counselling_mentor.sql
+```
+
+### 2. Start the Server
+```bash
+cd c:\course_registration
+npm start
+```
+
+---
+
+## User Flow
+
+```mermaid
+graph TB
+    A["Student Logs In"] --> B["Sidebar: Counselling First"]
+    B --> C["Set Goals & Book Session"]
+    C --> D["Chat with Counsellor"]
+    D --> E{"Counsellor Clears?"}
+    E -->|No| C
+    E -->|Yes| F["Enrollment Unlocked ✅"]
+    F --> G["Select Program & Branch"]
+    G --> H["Confirm Enrollment"]
+    H --> I["Mentor Auto-Assigned (5:1)"]
+    I --> J["My Mentor Page"]
+    J --> K["Chat with Mentor"]
+    K --> L["Profile > Academic Record"]
+    L --> M["Add SGPA per Semester"]
+    M --> N["View CGPA & Trend Chart"]
+```
